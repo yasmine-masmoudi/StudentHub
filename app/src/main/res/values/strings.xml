@@ -1,3 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <string name="app_name">StudentHub</string>
+
+    <!-- Login -->
+    <string name="login_title">Connexion</string>
+    <string name="login_email">Adresse e-mail</string>
+    <string name="login_password">Mot de passe</string>
+    <string name="login_button">Se connecter</string>
+    <string name="login_register">Créer un compte</string>
+
+    <!-- Register -->
+    <string name="register_title">Créer un compte</string>
+    <string name="register_name">Nom complet</string>
+    <string name="register_email">Adresse e-mail</string>
+    <string name="register_password">Mot de passe</string>
+    <string name="register_confirm_password">Confirmer le mot de passe</string>
+    <string name="register_button">S\'inscrire</string>
+    <string name="register_login">Déjà un compte ? Connexion</string>
+
+    <!-- Home -->
+    <string name="home_welcome">Bienvenue sur</string>
+    <string name="home_app_name">StudentHub</string>
+    <string name="home_subtitle">Votre espace étudiant</string>
+    <string name="home_subjects">Mes matières</string>
+    <string name="home_tasks">Mes tâches</string>
+    <string name="home_deadlines">Prochaines échéances</string>
+    <string name="home_subjects_desc">Consultez vos matières</string>
+    <string name="home_tasks_desc">Organisez votre travail</string>
+    <string name="home_deadlines_desc">Ne manquez aucune échéance</string>
+    <string name="home_profile">Mon profil</string>
+    <string name="home_logout">Déconnexion</string>
+
+    <!-- Messages -->
+    <string name="error_empty_fields">Veuillez remplir tous les champs</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="success_register">Inscription réussie !</string>
+    <string name="no_deadlines">Aucune échéance pour le moment.</string>
+
+    <string name="login_tagline">Votre vie universitaire, organisée.</string>
+    <string name="login_subtitle">Connectez-vous pour continuer votre parcours.</string>
+    <string name="register_subtitle">Rejoignez la communauté StudentHub</string>
+    <string name="success_login">Connexion réussie !</string>
+
 </resources>

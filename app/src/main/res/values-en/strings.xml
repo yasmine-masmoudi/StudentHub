@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">StudentHub</string>
+
+    <!-- Login -->
+    <string name="login_title">Login</string>
+    <string name="login_email">Email address</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_register">Create an account</string>
+
+    <!-- Register -->
+    <string name="register_title">Create an account</string>
+    <string name="register_name">Full name</string>
+    <string name="register_email">Email address</string>
+    <string name="register_password">Password</string>
+    <string name="register_confirm_password">Confirm password</string>
+    <string name="register_button">Register</string>
+    <string name="register_login">Already have an account? Login</string>
+
+    <!-- Home -->
+    <string name="home_welcome">Welcome to</string>
+    <string name="home_app_name">StudentHub</string>
+    <string name="home_subtitle">Your student space</string>
+    <string name="home_subjects">My Subjects</string>
+    <string name="home_tasks">My Tasks</string>
+    <string name="home_deadlines">Upcoming Deadlines</string>
+    <string name="home_subjects_desc">View your subjects</string>
+    <string name="home_tasks_desc">Organize your work</string>
+    <string name="home_deadlines_desc">Never miss a deadline</string>
+    <string name="home_profile">My Profile</string>
+    <string name="home_logout">Logout</string>
+
+    <!-- Messages -->
+    <string name="error_empty_fields">Please fill in all fields</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="success_register">Registration successful!</string>
+    <string name="no_deadlines">No upcoming deadlines.</string>
+
+    <string name="login_tagline">Your university life, organized.</string>
+    <string name="login_subtitle">Sign in to continue your learning journey.</string>
+    <string name="register_subtitle">Join the StudentHub community</string>
+    <string name="success_login">Login successful!</string>
+</resources>
