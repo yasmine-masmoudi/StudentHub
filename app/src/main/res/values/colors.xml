@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="navy">#123B5D</color>
+    <color name="teal">#087E8B</color>
+    <color name="gold">#F2B84B</color>
+    <color name="background">#F3F6FA</color>
+    <color name="text_dark">#203247</color>
+    <color name="text_gray">#718096</color>
+    <color name="white">#FFFFFF</color>
+
 </resources>
