@@ -1,4 +1,3 @@
-
 package com.example.studenthub.activities;
 
 import android.content.Intent;
@@ -16,9 +15,9 @@ import com.example.studenthub.utils.SessionManager;
 
 public class SubjectsActivity extends AppCompatActivity {
 
-    RecyclerView rvSubjects;
-    DatabaseHelper db;
-    SessionManager session;
+    private RecyclerView rvSubjects;
+    private DatabaseHelper db;
+    private SessionManager session;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +49,8 @@ public class SubjectsActivity extends AppCompatActivity {
         }
 
         SubjectAdapter adapter = new SubjectAdapter(
-                this, db.getSubjects(userId), userId);
+                this, db.getSubjects(userId), userId
+        );
         rvSubjects.setAdapter(adapter);
     }
 }

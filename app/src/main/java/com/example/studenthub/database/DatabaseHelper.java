@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import com.example.studenthub.models.Task;
 
 import com.example.studenthub.models.Subject;
 
@@ -13,8 +14,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "studenthub.db";
-    private static final int DATABASE_VERSION = 1;
-
+    private static final int DATABASE_VERSION = 2;
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
@@ -36,13 +36,17 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "description TEXT, " +
                 "user_id INTEGER NOT NULL, " +
                 "FOREIGN KEY(user_id) REFERENCES users(id))");
+
+        createTasksTable(db);
     }
+
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Les futures migrations seront ajoutées ici.
+        if (oldVersion < 2) {
+            createTasksTable(db);
+        }
     }
-
     // INSCRIPTION
     public long registerUser(String name, String email, String password) {
         SQLiteDatabase db = getWritableDatabase();
@@ -141,4 +145,168 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         String.valueOf(userId)
                 });
     }
+    private void createTasksTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS tasks (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "title TEXT NOT NULL, " +
+                "description TEXT, " +
+                "due_date TEXT NOT NULL, " +
+                "priority TEXT NOT NULL, " +
+                "status TEXT NOT NULL DEFAULT 'TODO', " +
+                "subject_id INTEGER NOT NULL, " +
+                "user_id INTEGER NOT NULL, " +
+                "FOREIGN KEY(subject_id) REFERENCES subjects(id), " +
+                "FOREIGN KEY(user_id) REFERENCES users(id))");
+    }
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
+    }
+
+
+    // Vérifier que la matière appartient bien à l'utilisateur
+    private boolean subjectBelongsToUser(SQLiteDatabase db,
+                                         int subjectId, int userId) {
+        Cursor cursor = db.rawQuery(
+                "SELECT id FROM subjects WHERE id=? AND user_id=?",
+                new String[]{
+                        String.valueOf(subjectId),
+                        String.valueOf(userId)
+                }
+        );
+
+        boolean exists = cursor.moveToFirst();
+        cursor.close();
+        return exists;
+    }
+
+    // CREATE
+    public long addTask(Task task) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        if (!subjectBelongsToUser(db, task.getSubjectId(), task.getUserId())) {
+            return -1;
+        }
+
+        ContentValues values = new ContentValues();
+        values.put("title", task.getTitle());
+        values.put("description", task.getDescription());
+        values.put("due_date", task.getDueDate());
+        values.put("priority", task.getPriority());
+        values.put("status", task.getStatus());
+        values.put("subject_id", task.getSubjectId());
+        values.put("user_id", task.getUserId());
+
+        return db.insert("tasks", null, values);
+    }
+
+    // READ : tâches de l'utilisateur connecté avec le nom de la matière
+    public ArrayList<Task> getTasks(int userId) {
+        ArrayList<Task> tasks = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT t.*, s.name AS subject_name " +
+                        "FROM tasks t " +
+                        "INNER JOIN subjects s ON t.subject_id = s.id " +
+                        "WHERE t.user_id=? AND s.user_id=? " +
+                        "ORDER BY t.due_date ASC",
+                new String[]{
+                        String.valueOf(userId),
+                        String.valueOf(userId)
+                }
+        );
+
+        try {
+            while (cursor.moveToNext()) {
+                tasks.add(new Task(
+                        cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("due_date")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("priority")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("status")),
+                        cursor.getInt(cursor.getColumnIndexOrThrow("subject_id")),
+                        cursor.getInt(cursor.getColumnIndexOrThrow("user_id")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("subject_name"))
+                ));
+            }
+        } finally {
+            cursor.close();
+        }
+
+        return tasks;
+    }
+
+    // READ : une tâche précise appartenant à l'utilisateur
+    public Task getTaskById(int taskId, int userId) {
+        for (Task task : getTasks(userId)) {
+            if (task.getId() == taskId) {
+                return task;
+            }
+        }
+        return null;
+    }
+
+    // UPDATE
+    public int updateTask(Task task) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        if (!subjectBelongsToUser(db, task.getSubjectId(), task.getUserId())) {
+            return 0;
+        }
+
+        ContentValues values = new ContentValues();
+        values.put("title", task.getTitle());
+        values.put("description", task.getDescription());
+        values.put("due_date", task.getDueDate());
+        values.put("priority", task.getPriority());
+        values.put("status", task.getStatus());
+        values.put("subject_id", task.getSubjectId());
+
+        return db.update(
+                "tasks",
+                values,
+                "id=? AND user_id=?",
+                new String[]{
+                        String.valueOf(task.getId()),
+                        String.valueOf(task.getUserId())
+                }
+        );
+    }
+
+    // UPDATE : statut uniquement
+    public int updateTaskStatus(int taskId, int userId, String status) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("status", status);
+
+        return db.update(
+                "tasks",
+                values,
+                "id=? AND user_id=?",
+                new String[]{
+                        String.valueOf(taskId),
+                        String.valueOf(userId)
+                }
+        );
+    }
+
+    // DELETE
+    public int deleteTask(int taskId, int userId) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        return db.delete(
+                "tasks",
+                "id=? AND user_id=?",
+                new String[]{
+                        String.valueOf(taskId),
+                        String.valueOf(userId)
+                }
+        );
+    }
+
+
 }

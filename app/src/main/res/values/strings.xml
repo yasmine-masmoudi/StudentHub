@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Général -->
     <string name="app_name">StudentHub</string>
 
-    <!-- Login -->
+    <!-- Connexion -->
     <string name="login_title">Connexion</string>
     <string name="login_email">Adresse e-mail</string>
     <string name="login_password">Mot de passe</string>
     <string name="login_button">Se connecter</string>
     <string name="login_register">Créer un compte</string>
+    <string name="login_tagline">Votre vie universitaire, organisée.</string>
+    <string name="login_subtitle">Connectez-vous pour continuer votre parcours.</string>
 
-    <!-- Register -->
+    <!-- Inscription -->
     <string name="register_title">Créer un compte</string>
     <string name="register_name">Nom complet</string>
     <string name="register_email">Adresse e-mail</string>
@@ -18,8 +21,9 @@
     <string name="register_confirm_password">Confirmer le mot de passe</string>
     <string name="register_button">S\'inscrire</string>
     <string name="register_login">Déjà un compte ? Connexion</string>
+    <string name="register_subtitle">Rejoignez la communauté StudentHub</string>
 
-    <!-- Home -->
+    <!-- Accueil -->
     <string name="home_welcome">Bienvenue sur</string>
     <string name="home_app_name">StudentHub</string>
     <string name="home_subtitle">Votre espace étudiant</string>
@@ -31,22 +35,22 @@
     <string name="home_deadlines_desc">Ne manquez aucune échéance</string>
     <string name="home_profile">Mon profil</string>
     <string name="home_logout">Déconnexion</string>
-
-    <!-- Messages -->
-    <string name="error_empty_fields">Veuillez remplir tous les champs</string>
-    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
-    <string name="success_register">Inscription réussie !</string>
     <string name="no_deadlines">Aucune échéance pour le moment.</string>
 
-    <string name="login_tagline">Votre vie universitaire, organisée.</string>
-    <string name="login_subtitle">Connectez-vous pour continuer votre parcours.</string>
-    <string name="register_subtitle">Rejoignez la communauté StudentHub</string>
-    <string name="success_login">Connexion réussie !</string>
+    <!-- Messages d'authentification -->
+    <string name="error_empty_fields">Veuillez remplir tous les champs.</string>
+    <string name="error_name_required">Le nom complet est obligatoire.</string>
+    <string name="error_email_required">L\'adresse e-mail est obligatoire.</string>
+    <string name="error_password_required">Le mot de passe est obligatoire.</string>
     <string name="error_invalid_email">Adresse e-mail invalide.</string>
-    <string name="error_email_exists">Cette adresse e-mail existe déjà.</string>
     <string name="error_invalid_credentials">E-mail ou mot de passe incorrect.</string>
+    <string name="error_email_exists">Cette adresse e-mail est déjà utilisée.</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="error_password_length">Le mot de passe doit contenir au moins 8 caractères.</string>
+    <string name="success_login">Connexion réussie.</string>
+    <string name="success_register">Compte créé avec succès.</string>
 
-
+    <!-- Matières -->
     <string name="add_subject_title">Ajouter une matière</string>
     <string name="subject_name">Nom de la matière *</string>
     <string name="subject_code">Code de la matière *</string>
@@ -57,7 +61,63 @@
     <string name="error_session">Session utilisateur introuvable.</string>
     <string name="subject_added">Matière ajoutée avec succès.</string>
     <string name="error_saving_subject">Erreur lors de l\'enregistrement.</string>
-
     <string name="subjects_title">Mes matières</string>
+    <string name="subject_code_label">Code</string>
+    <string name="teacher_label">Enseignant</string>
+    <string name="description_label">Description</string>
+    <string name="edit_subject">Modifier</string>
+    <string name="close">Fermer</string>
+    <string name="delete_subject">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm_delete_title">Confirmer la suppression</string>
+    <string name="confirm_delete_message">Voulez-vous vraiment supprimer %1$s ?</string>
+    <string name="subject_updated">Matière modifiée avec succès.</string>
+    <string name="subject_deleted">Matière supprimée avec succès.</string>
 
+    <!-- Adapter / édition des matières -->
+    <string name="subject_details_format">Code : %1$s\nEnseignant : %2$s\nDescription : %3$s</string>
+    <string name="subject_edit_title">Modifier la matière</string>
+    <string name="subject_name_required">Le nom et le code sont obligatoires.</string>
+    <string name="error_updating_subject">Erreur lors de la modification.</string>
+    <string name="error_deleting_subject">Erreur lors de la suppression.</string>
+    <string name="home_feature_unavailable">Cette fonctionnalité sera bientôt disponible.</string>
+    <string name="tasks_title">Mes tâches</string>
+    <string name="add_task_title">Ajouter une tâche</string>
+    <string name="task_title_hint">Titre de la tâche *</string>
+    <string name="task_description_hint">Description</string>
+    <string name="task_subject_hint">Choisir une matière</string>
+    <string name="task_due_date_hint">Choisir une date limite</string>
+    <string name="task_priority_label">Priorité</string>
+    <string name="task_add_button">Ajouter la tâche</string>
+    <string name="task_date_required">Veuillez choisir une date limite.</string>
+    <string name="task_subject_required">Veuillez choisir une matière.</string>
+    <string name="task_title_required">Le titre est obligatoire.</string>
+    <string name="task_added">Tâche ajoutée avec succès.</string>
+    <string name="task_add_error">Erreur lors de l\'ajout de la tâche.</string>
+    <string name="no_subjects_available">Ajoutez d\'abord une matière.</string>
+    <string name="priority_low">Faible</string>
+    <string name="priority_medium">Moyenne</string>
+    <string name="priority_high">Élevée</string>
+    <string name="select_priority">Choisir une priorité</string>
+    <string-array name="priority_options">
+        <item>Faible</item>
+        <item>Moyenne</item>
+        <item>Élevée</item>
+    </string-array>
+    <string name="no_tasks">Aucune tâche pour le moment.</string>
+    <string name="task_due_date">Date limite</string>
+    <string name="task_priority">Priorité</string>
+    <string name="task_status">Statut</string>
+    <string name="status_todo">À faire</string>
+    <string name="status_progress">En cours</string>
+    <string name="status_done">Terminée</string>
+    <string name="task_details">Détails de la tâche</string>
+    <string name="task_delete_confirm">Voulez-vous vraiment supprimer cette tâche ?</string>
+    <string name="task_deleted">Tâche supprimée avec succès.</string>
+    <string name="task_updated">Tâche modifiée avec succès.</string>
+    <string name="task_status_updated">Statut mis à jour.</string>
+    <string name="task_edit">Modifier</string>
+    <string name="task_delete">Supprimer</string>
+    <string name="task_save">Enregistrer</string>
+    <string name="task_change_status">Changer le statut</string>
 </resources>

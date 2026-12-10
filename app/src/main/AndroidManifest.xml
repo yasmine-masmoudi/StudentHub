@@ -35,8 +35,19 @@
             android:name=".activities.SubjectsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity android:name=".activities.AddSubjectActivity" />
+        <activity
+            android:name=".activities.AddTaskActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.TasksActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.TaskDetailsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -36,4 +36,9 @@ public class Subject {
     public void setTeacher(String teacher) { this.teacher = teacher; }
     public void setDescription(String description) { this.description = description; }
     public void setUserId(int userId) { this.userId = userId; }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

@@ -36,7 +36,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context)
+        View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_subject, parent, false);
         return new ViewHolder(view);
     }
@@ -51,85 +51,129 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
         holder.itemView.setOnClickListener(v -> showDetails(subject));
     }
 
-    private void showDetails(Subject s) {
+    private void showDetails(Subject subject) {
+        String message = context.getString(
+                R.string.subject_details_format,
+                subject.getCode(),
+                subject.getTeacher() == null ? "" : subject.getTeacher(),
+                subject.getDescription() == null ? "" : subject.getDescription()
+        );
+
         new AlertDialog.Builder(context)
-                .setTitle(s.getName())
-                .setMessage("Code: " + s.getCode()
-                        + "\nTeacher: " + s.getTeacher()
-                        + "\nDescription: " + s.getDescription())
-                .setPositiveButton("Edit", (dialog, which) -> editSubject(s))
-                .setNegativeButton("Close", null)
-                .setNeutralButton("Delete", (dialog, which) -> confirmDelete(s))
+                .setTitle(subject.getName())
+                .setMessage(message)
+                .setPositiveButton(R.string.edit_subject,
+                        (dialog, which) -> editSubject(subject))
+                .setNegativeButton(R.string.close, null)
+                .setNeutralButton(R.string.delete_subject,
+                        (dialog, which) -> confirmDelete(subject))
                 .show();
     }
 
-    private void editSubject(Subject s) {
+    private void editSubject(Subject subject) {
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(40, 10, 40, 10);
+        int padding = (int) (16 * context.getResources()
+                .getDisplayMetrics().density);
+        layout.setPadding(padding, 0, padding, 0);
 
         EditText name = new EditText(context);
-        name.setHint("Subject name");
-        name.setText(s.getName());
+        name.setHint(R.string.subject_name);
+        name.setText(subject.getName());
 
         EditText code = new EditText(context);
-        code.setHint("Subject code");
-        code.setText(s.getCode());
+        code.setHint(R.string.subject_code);
+        code.setText(subject.getCode());
 
         EditText teacher = new EditText(context);
-        teacher.setHint("Teacher");
-        teacher.setText(s.getTeacher());
+        teacher.setHint(R.string.teacher_name);
+        teacher.setText(subject.getTeacher());
 
         EditText description = new EditText(context);
-        description.setHint("Description");
-        description.setText(s.getDescription());
+        description.setHint(R.string.subject_description);
+        description.setText(subject.getDescription());
+        description.setMinLines(2);
 
         layout.addView(name);
         layout.addView(code);
         layout.addView(teacher);
         layout.addView(description);
 
-        new AlertDialog.Builder(context)
-                .setTitle("Edit subject")
+        AlertDialog dialog = new AlertDialog.Builder(context)
+                .setTitle(R.string.subject_edit_title)
                 .setView(layout)
-                .setPositiveButton("Save", (dialog, which) -> {
-                    String n = name.getText().toString().trim();
-                    String c = code.getText().toString().trim();
+                .setPositiveButton(R.string.save_subject, null)
+                .setNegativeButton(R.string.cancel, null)
+                .create();
 
-                    if (n.isEmpty() || c.isEmpty()) {
-                        Toast.makeText(context, "Name and code are required",
-                                Toast.LENGTH_SHORT).show();
-                        return;
-                    }
+        dialog.setOnShowListener(ignored ->
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                        .setOnClickListener(v -> {
+                            String newName = name.getText().toString().trim();
+                            String newCode = code.getText().toString().trim();
 
-                    s.setName(n);
-                    s.setCode(c);
-                    s.setTeacher(teacher.getText().toString().trim());
-                    s.setDescription(description.getText().toString().trim());
+                            if (newName.isEmpty() || newCode.isEmpty()) {
+                                Toast.makeText(context,
+                                        R.string.subject_name_required,
+                                        Toast.LENGTH_SHORT).show();
+                                return;
+                            }
 
-                    if (db.updateSubject(s) > 0) {
-                        Toast.makeText(context, "Subject updated",
-                                Toast.LENGTH_SHORT).show();
-                        notifyDataSetChanged();
-                    }
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+                            Subject updated = new Subject(
+                                    subject.getId(),
+                                    newName,
+                                    newCode,
+                                    teacher.getText().toString().trim(),
+                                    description.getText().toString().trim(),
+                                    userId
+                            );
+
+                            if (db.updateSubject(updated) > 0) {
+                                int index = subjects.indexOf(subject);
+                                if (index != -1) {
+                                    subjects.set(index, updated);
+                                    notifyItemChanged(index);
+                                }
+
+                                Toast.makeText(context,
+                                        R.string.subject_updated,
+                                        Toast.LENGTH_SHORT).show();
+                                dialog.dismiss();
+                            } else {
+                                Toast.makeText(context,
+                                        R.string.error_updating_subject,
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        }));
+
+        dialog.show();
     }
 
-    private void confirmDelete(Subject s) {
+    private void confirmDelete(Subject subject) {
         new AlertDialog.Builder(context)
-                .setTitle("Delete subject?")
-                .setMessage("Are you sure you want to delete " + s.getName() + "?")
-                .setPositiveButton("Delete", (dialog, which) -> {
-                    if (db.deleteSubject(s.getId(), userId) > 0) {
-                        subjects.remove(s);
-                        notifyDataSetChanged();
-                        Toast.makeText(context, "Subject deleted",
-                                Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("Cancel", null)
+                .setTitle(R.string.confirm_delete_title)
+                .setMessage(context.getString(
+                        R.string.confirm_delete_message,
+                        subject.getName()))
+                .setPositiveButton(R.string.delete_subject,
+                        (dialog, which) -> {
+                            if (db.deleteSubject(subject.getId(), userId) > 0) {
+                                int index = subjects.indexOf(subject);
+                                if (index != -1) {
+                                    subjects.remove(index);
+                                    notifyItemRemoved(index);
+                                }
+
+                                Toast.makeText(context,
+                                        R.string.subject_deleted,
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(context,
+                                        R.string.error_deleting_subject,
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        })
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
@@ -141,7 +185,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView name, code;
 
-        ViewHolder(View itemView) {
+        ViewHolder(@NonNull View itemView) {
             super(itemView);
             name = itemView.findViewById(R.id.tvSubjectName);
             code = itemView.findViewById(R.id.tvSubjectCode);
