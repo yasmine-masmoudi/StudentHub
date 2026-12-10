@@ -46,4 +46,18 @@
     <string name="error_email_exists">This email already exists.</string>
     <string name="error_invalid_credentials">Incorrect email or password.</string>
 
+
+    <string name="add_subject_title">Add a Subject</string>
+    <string name="subject_name">Subject Name *</string>
+    <string name="subject_code">Subject Code *</string>
+    <string name="teacher_name">Teacher Name</string>
+    <string name="subject_description">Description</string>
+    <string name="save_subject">Save</string>
+    <string name="error_required_fields">Subject name and code are required.</string>
+    <string name="error_session">User session not found.</string>
+    <string name="subject_added">Subject added successfully.</string>
+    <string name="error_saving_subject">Error while saving the subject.</string>
+
+    <string name="subjects_title">My Subjects</string>
+
 </resources>

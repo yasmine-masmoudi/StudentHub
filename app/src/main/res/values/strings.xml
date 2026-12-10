@@ -46,4 +46,18 @@
     <string name="error_email_exists">Cette adresse e-mail existe déjà.</string>
     <string name="error_invalid_credentials">E-mail ou mot de passe incorrect.</string>
 
+
+    <string name="add_subject_title">Ajouter une matière</string>
+    <string name="subject_name">Nom de la matière *</string>
+    <string name="subject_code">Code de la matière *</string>
+    <string name="teacher_name">Nom de l\'enseignant</string>
+    <string name="subject_description">Description</string>
+    <string name="save_subject">Enregistrer</string>
+    <string name="error_required_fields">Nom et code obligatoires.</string>
+    <string name="error_session">Session utilisateur introuvable.</string>
+    <string name="subject_added">Matière ajoutée avec succès.</string>
+    <string name="error_saving_subject">Erreur lors de l\'enregistrement.</string>
+
+    <string name="subjects_title">Mes matières</string>
+
 </resources>

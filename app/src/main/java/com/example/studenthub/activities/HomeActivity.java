@@ -15,6 +15,10 @@ public class HomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
+        Button btnSubjects = findViewById(R.id.btnSubjects);
+
+        btnSubjects.setOnClickListener(v ->
+                startActivity(new Intent(this, SubjectsActivity.class)));
 
         Button btnLogout = findViewById(R.id.btnLogout);
         SessionManager session = new SessionManager(this);
