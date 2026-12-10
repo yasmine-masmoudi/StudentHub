@@ -1,13 +1,14 @@
-package com.example.studenthub;
+package com.example.studenthub.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.studenthub.R;
+import com.example.studenthub.database.DatabaseHelper;
+import com.example.studenthub.utils.SessionManager;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -20,7 +21,10 @@ public class LoginActivity extends AppCompatActivity {
         EditText etPassword = findViewById(R.id.etPassword);
 
         Button btnLogin = findViewById(R.id.btnLogin);
-        TextView tvGoRegister = findViewById(R.id.tvGoRegister);
+        TextView tvRegister = findViewById(R.id.tvGoRegister);
+
+        DatabaseHelper db = new DatabaseHelper(this);
+        SessionManager session = new SessionManager(this);
 
         btnLogin.setOnClickListener(v -> {
 
@@ -30,19 +34,26 @@ public class LoginActivity extends AppCompatActivity {
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, R.string.error_empty_fields,
                         Toast.LENGTH_SHORT).show();
-            } else {
+                return;
+            }
+
+            int userId = db.authenticateUser(email, password);
+
+            if (userId != -1) {
+                session.saveUser(userId);
+
                 Toast.makeText(this, R.string.success_login,
                         Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(this, HomeActivity.class));
                 finish();
+            } else {
+                Toast.makeText(this, R.string.error_invalid_credentials,
+                        Toast.LENGTH_SHORT).show();
             }
         });
 
-        tvGoRegister.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            startActivity(intent);
-        });
+        tvRegister.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
     }
 }

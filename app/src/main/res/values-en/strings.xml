@@ -42,4 +42,8 @@
     <string name="login_subtitle">Sign in to continue your learning journey.</string>
     <string name="register_subtitle">Join the StudentHub community</string>
     <string name="success_login">Login successful!</string>
+    <string name="error_invalid_email">Invalid email address.</string>
+    <string name="error_email_exists">This email already exists.</string>
+    <string name="error_invalid_credentials">Incorrect email or password.</string>
+
 </resources>

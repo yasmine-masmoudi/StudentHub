@@ -1,11 +1,13 @@
+package com.example.studenthub.activities;
 
-package com.example.studenthub;
-
-import android.os.Bundle;
 import android.content.Intent;
+import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.studenthub.R;
+import com.example.studenthub.utils.SessionManager;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -15,9 +17,12 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_home);
 
         Button btnLogout = findViewById(R.id.btnLogout);
+        SessionManager session = new SessionManager(this);
 
         btnLogout.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+            session.logout();
+
+            Intent intent = new Intent(this, LoginActivity.class);
             startActivity(intent);
             finish();
         });
