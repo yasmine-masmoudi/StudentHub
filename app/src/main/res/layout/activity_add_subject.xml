@@ -1,60 +1,117 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F6FA"
-    android:padding="20dp">
+    android:background="@color/background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_add_subject_title"
+            android:textColor="@color/navy"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:paddingVertical="12dp"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/add_subject_title"
-            android:textColor="#123B5D"
-            android:textSize="26sp"
-            android:textStyle="bold"
+            android:text="@string/ui_subject_details"
+            android:textColor="@color/text_gray"
             android:layout_marginBottom="20dp"/>
 
-        <EditText
-            android:id="@+id/etSubjectName"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/subject_name"
-            android:inputType="textCapSentences"/>
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp">
 
-        <EditText
-            android:id="@+id/etSubjectCode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/subject_code"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_subject_name"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="6dp"/>
 
-        <EditText
-            android:id="@+id/etTeacher"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/teacher_name"/>
+            <EditText
+                android:id="@+id/etSubjectName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:hint="@string/ui_subject_name_hint"/>
 
-        <EditText
-            android:id="@+id/etDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/subject_description"
-            android:minLines="3"
-            android:gravity="top"
-            android:inputType="textMultiLine"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_subject_code"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
 
-        <Button
-            android:id="@+id/btnSaveSubject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/save_subject"
-            android:backgroundTint="#087E8B"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="20dp"/>
+            <EditText
+                android:id="@+id/etSubjectCode"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:hint="@string/ui_subject_code_hint"/>
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_teacher"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/etTeacher"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:hint="@string/ui_teacher_hint"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_description"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:gravity="top"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:hint="@string/ui_description_hint"
+                android:inputType="textMultiLine"/>
+
+            <Button
+                android:id="@+id/btnSaveSubject"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="@string/ui_save_subject"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:background="@drawable/bg_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="24dp"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

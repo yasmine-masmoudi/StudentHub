@@ -120,4 +120,80 @@
     <string name="task_delete">Supprimer</string>
     <string name="task_save">Enregistrer</string>
     <string name="task_change_status">Changer le statut</string>
+    <string name="task_filter_label">Filtrer les tâches</string>
+    <string name="task_summary_format">%1$d tâches • %2$d terminées • %3$d en retard</string>
+    <string-array name="task_filter_options">
+        <item>Toutes les tâches</item>
+        <item>À faire</item>
+        <item>En cours</item>
+        <item>Terminées</item>
+        <item>En retard</item>
+    </string-array>
+    <string-array name="task_status_options">
+        <item>À faire</item>
+        <item>En cours</item>
+        <item>Terminée</item>
+    </string-array>
+
+    <string name="ui_app_tagline">Votre vie universitaire, organisée.</string>
+    <string name="ui_welcome_back">Bon retour !</string>
+    <string name="ui_sign_in_continue">Connectez-vous pour continuer</string>
+    <string name="ui_email_address">Adresse e-mail</string>
+    <string name="ui_enter_email">Saisissez votre adresse e-mail</string>
+    <string name="ui_password">Mot de passe</string>
+    <string name="ui_enter_password">Saisissez votre mot de passe</string>
+    <string name="ui_show_password">Afficher le mot de passe</string>
+    <string name="ui_login">SE CONNECTER</string>
+    <string name="ui_no_account">Pas encore de compte ? Créer un compte</string>
+    <string name="ui_create_account">Créer un compte</string>
+    <string name="ui_join_studenthub">Rejoignez StudentHub et organisez vos études.</string>
+    <string name="ui_full_name">Nom complet</string>
+    <string name="ui_enter_full_name">Saisissez votre nom complet</string>
+    <string name="ui_confirm_password">Confirmer le mot de passe</string>
+    <string name="ui_confirm_password_hint">Confirmez votre mot de passe</string>
+    <string name="ui_create_password">Créez un mot de passe</string>
+    <string name="ui_register">CRÉER MON COMPTE</string>
+    <string name="ui_have_account">Vous avez déjà un compte ? Se connecter</string>
+    <string name="ui_profile">Profil</string>
+    <string name="ui_academic_space">Votre espace universitaire</string>
+    <string name="ui_my_subjects">Mes matières</string>
+    <string name="ui_manage_subjects">Gérez vos matières et enseignants.</string>
+    <string name="ui_view_subjects">VOIR LES MATIÈRES</string>
+    <string name="ui_my_tasks">Mes tâches</string>
+    <string name="ui_manage_tasks">Suivez vos devoirs et échéances.</string>
+    <string name="ui_view_tasks">VOIR LES TÂCHES</string>
+    <string name="ui_upcoming_deadlines">Prochaines échéances</string>
+    <string name="ui_logout">DÉCONNEXION</string>
+    <string name="ui_subjects_subtitle">Toutes vos matières au même endroit.</string>
+    <string name="ui_add_subject">＋ AJOUTER UNE MATIÈRE</string>
+    <string name="ui_add_subject_title">Ajouter une matière</string>
+    <string name="ui_subject_details">Saisissez les informations de la matière.</string>
+    <string name="ui_subject_name">Nom de la matière</string>
+    <string name="ui_subject_name_hint">Ex. : Développement mobile</string>
+    <string name="ui_subject_code">Code de la matière</string>
+    <string name="ui_subject_code_hint">Ex. : INF204</string>
+    <string name="ui_teacher">Enseignant</string>
+    <string name="ui_teacher_hint">Nom de l\'enseignant</string>
+    <string name="ui_description">Description</string>
+    <string name="ui_description_hint">Ajoutez des détails…</string>
+    <string name="ui_save_subject">ENREGISTRER LA MATIÈRE</string>
+    <string name="ui_tasks_subtitle">Organisez et suivez vos tâches.</string>
+    <string name="ui_filter_tasks">Filtrer les tâches</string>
+    <string name="ui_add_task">＋ AJOUTER UNE TÂCHE</string>
+    <string name="ui_no_tasks">Aucune tâche trouvée. Ajoutez votre première tâche !</string>
+    <string name="ui_create_task">Créer une tâche</string>
+    <string name="ui_plan_activity">Planifiez votre prochaine activité universitaire.</string>
+    <string name="ui_task_title">Titre de la tâche</string>
+    <string name="ui_task_title_hint">Ex. : Préparer le rapport du TP</string>
+    <string name="ui_task_description_hint">Décrivez votre tâche…</string>
+    <string name="ui_subject">Matière</string>
+    <string name="ui_due_date">Date limite</string>
+    <string name="ui_choose_date">📅 Choisir une date</string>
+    <string name="ui_priority">Priorité</string>
+    <string name="ui_save_task">ENREGISTRER LA TÂCHE</string>
+    <string name="ui_logo_description">Logo StudentHub</string>
+
+    <string name="ui_subject_icon">Icône des matières</string>
+    <string name="ui_task_icon">Icône des tâches</string>
+    <string name="ui_password_icon">Icône du mot de passe</string>
 </resources>

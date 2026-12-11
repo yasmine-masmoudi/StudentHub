@@ -2,9 +2,13 @@ package com.example.studenthub.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
+
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,13 +19,16 @@ import com.example.studenthub.utils.SessionManager;
 import java.util.Locale;
 
 public class LoginActivity extends AppCompatActivity {
-
     private EditText etEmail;
     private EditText etPassword;
+    private ImageButton btnToggle;
     private Button btnLogin;
 
     private DatabaseHelper db;
     private SessionManager session;
+
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +44,8 @@ public class LoginActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
+        btnToggle = findViewById(R.id.btnTogglePassword);
+
     }
 
     private void initializeDependencies() {
@@ -45,11 +54,36 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+
         btnLogin.setOnClickListener(v -> login());
 
         TextView tvRegister = findViewById(R.id.tvGoRegister);
         tvRegister.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
+
+        btnToggle.setOnClickListener(v -> {
+
+            if (etPassword.getInputType()
+                    == (android.text.InputType.TYPE_CLASS_TEXT
+                    | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD)) {
+
+                etPassword.setInputType(
+                        android.text.InputType.TYPE_CLASS_TEXT
+                                | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+
+                btnToggle.setAlpha(0.55f);
+
+            } else {
+
+                etPassword.setInputType(
+                        android.text.InputType.TYPE_CLASS_TEXT
+                                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+
+                btnToggle.setAlpha(1f);
+            }
+
+            etPassword.setSelection(etPassword.getText().length());
+        });
     }
 
     private void login() {
@@ -93,4 +127,5 @@ public class LoginActivity extends AppCompatActivity {
             btnLogin.setEnabled(true);
         }
     }
+
 }

@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,93 +9,142 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:padding="28dp">
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/studenthub_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/ui_logo_description"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/home_app_name"
-            android:textColor="@color/navy"
+            android:text="StudentHub"
             android:textSize="30sp"
             android:textStyle="bold"
-            android:layout_marginTop="45dp"/>
+            android:textColor="@color/navy"
+            android:layout_marginTop="8dp"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/login_tagline"
+            android:text="@string/ui_app_tagline"
             android:textColor="@color/text_gray"
-            android:textSize="14sp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="38dp"/>
+            android:layout_marginBottom="28dp"/>
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/login_title"
-            android:textColor="@color/text_dark"
-            android:textSize="25sp"
-            android:textStyle="bold"/>
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="4dp"
+            android:padding="22dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/login_subtitle"
-            android:textColor="@color/text_gray"
-            android:textSize="14sp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="25dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_welcome_back"
+                android:textColor="@color/navy"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
 
-        <EditText
-            android:id="@+id/etEmail"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="@string/login_email"
-            android:inputType="textEmailAddress"
-            android:autofillHints="emailAddress"
-            android:singleLine="true"
-            android:padding="15dp"
-            android:background="@drawable/bg_input"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_sign_in_continue"
+                android:textColor="@color/text_gray"
+                android:layout_marginBottom="22dp"/>
 
-        <EditText
-            android:id="@+id/etPassword"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="@string/login_password"
-            android:inputType="textPassword"
-            android:autofillHints="password"
-            android:singleLine="true"
-            android:imeOptions="actionDone"
-            android:padding="15dp"
-            android:background="@drawable/bg_input"
-            android:layout_marginTop="16dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_email_address"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp"/>
 
-        <Button
-            android:id="@+id/btnLogin"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="@string/login_button"
-            android:textColor="@color/white"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:background="@drawable/bg_button"
-            android:layout_marginTop="25dp"
-            android:backgroundTint="@null"
-            android:stateListAnimator="@null"/>
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:drawableStart="@drawable/ic_email"
+                android:drawablePadding="12dp"
+                android:paddingHorizontal="14dp"
+                android:hint="@string/ui_enter_email"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/text_gray"/>
 
-        <TextView
-            android:id="@+id/tvGoRegister"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/login_register"
-            android:textColor="@color/teal"
-            android:textStyle="bold"
-            android:textSize="14sp"
-            android:padding="18dp"
-            android:layout_marginTop="12dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="@string/login_register"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_password"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="7dp"/>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="6dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_lock"
+                    android:contentDescription="@string/ui_password_icon"/>
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:paddingHorizontal="12dp"
+                    android:hint="@string/ui_enter_password"
+                    android:inputType="textPassword"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/text_gray"/>
+
+                <ImageButton
+                    android:id="@+id/btnTogglePassword"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:src="@drawable/ic_visibility"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/ui_show_password"
+                    android:scaleType="centerInside"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="@string/ui_login"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:background="@drawable/bg_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="26dp"/>
+
+            <TextView
+                android:id="@+id/tvGoRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_no_account"
+                android:textColor="@color/teal"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="18dp"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

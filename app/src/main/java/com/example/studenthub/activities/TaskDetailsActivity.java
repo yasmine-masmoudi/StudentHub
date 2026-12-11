@@ -1,14 +1,13 @@
-
 package com.example.studenthub.activities;
 
 import android.app.AlertDialog;
-import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,10 +16,6 @@ import com.example.studenthub.R;
 import com.example.studenthub.database.DatabaseHelper;
 import com.example.studenthub.models.Task;
 import com.example.studenthub.utils.SessionManager;
-
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Locale;
 
 public class TaskDetailsActivity extends AppCompatActivity {
 
@@ -51,8 +46,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
         task = db.getTaskById(taskId, userId);
 
         if (task == null) {
-            Toast.makeText(this, R.string.no_tasks,
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.no_tasks, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -60,38 +54,30 @@ public class TaskDetailsActivity extends AppCompatActivity {
         showDetails();
     }
 
-
     private void showDetails() {
-        String message =
-                (task.getDescription() == null ? "" : task.getDescription())
-                        + "\n\n" + getString(R.string.task_due_date)
-                        + ": " + task.getDueDate()
-                        + "\n" + getString(R.string.task_priority)
-                        + ": " + task.getPriority()
-                        + "\n" + getString(R.string.task_status)
-                        + ": " + task.getStatus()
-                        + "\n" + task.getSubjectName();
+        String message = task.getDescription()
+                + "\n\n" + getString(R.string.task_due_date) + ": " + task.getDueDate()
+                + "\n" + getString(R.string.task_priority) + ": " + task.getPriority()
+                + "\n" + getString(R.string.task_status) + ": " + task.getStatus()
+                + "\n" + task.getSubjectName();
 
         new AlertDialog.Builder(this)
                 .setTitle(task.getTitle())
                 .setMessage(message)
-                .setPositiveButton(R.string.task_edit,
-                        (dialog, which) -> showEditDialog())
-                .setNeutralButton(R.string.task_change_status,
-                        (dialog, which) -> showStatusDialog())
-                .setNegativeButton(R.string.task_delete,
-                        (dialog, which) -> confirmDelete())
-                .setOnCancelListener(dialog -> finish())
+                .setPositiveButton(R.string.task_edit, (d, w) -> editTask())
+                .setNeutralButton(R.string.task_change_status, (d, w) -> changeStatus())
+                .setNegativeButton(R.string.close, (d, w) -> finish())
+                .setItems(new String[]{getString(R.string.task_delete)},
+                        (d, w) -> confirmDelete())
                 .show();
+        // Le bouton Supprimer est proposé dans le menu d'actions séparé.
     }
 
-
-
-    private void showEditDialog() {
+    private void editTask() {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        int padding = 32;
-        layout.setPadding(padding, 8, padding, 8);
+        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+        layout.setPadding(padding, 0, padding, 0);
 
         EditText title = new EditText(this);
         title.setHint(R.string.task_title_hint);
@@ -100,35 +86,82 @@ public class TaskDetailsActivity extends AppCompatActivity {
         EditText description = new EditText(this);
         description.setHint(R.string.task_description_hint);
         description.setText(task.getDescription());
+        description.setMinLines(2);
 
-        EditText date = new EditText(this);
-        date.setHint(R.string.task_due_date_hint);
-        date.setText(task.getDueDate());
-        date.setFocusable(false);
-        date.setOnClickListener(v -> showDatePicker(date));
+        Spinner priority = new Spinner(this);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                this, R.array.priority_options,
+                android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        priority.setAdapter(adapter);
+
+        if (Task.PRIORITY_MEDIUM.equals(task.getPriority())) priority.setSelection(1);
+        else if (Task.PRIORITY_HIGH.equals(task.getPriority())) priority.setSelection(2);
+        else priority.setSelection(0);
 
         layout.addView(title);
         layout.addView(description);
-        layout.addView(date);
+        layout.addView(priority);
 
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.task_edit)
                 .setView(layout)
-                .setPositiveButton(R.string.task_save, (dialog, which) -> {
+                .setPositiveButton(R.string.task_save, null)
+                .setNegativeButton(R.string.cancel, null)
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
                     String newTitle = title.getText().toString().trim();
 
-                    if (newTitle.isEmpty() || date.getText().toString().isEmpty()) {
-                        Toast.makeText(this, R.string.task_title_required,
-                                Toast.LENGTH_SHORT).show();
+                    if (newTitle.isEmpty()) {
+                        title.setError(getString(R.string.task_title_required));
                         return;
                     }
 
-                    task.setTitle(newTitle);
-                    task.setDescription(description.getText().toString().trim());
-                    task.setDueDate(date.getText().toString());
+                    String newPriority = priority.getSelectedItemPosition() == 0
+                            ? Task.PRIORITY_LOW
+                            : priority.getSelectedItemPosition() == 2
+                            ? Task.PRIORITY_HIGH : Task.PRIORITY_MEDIUM;
 
-                    if (db.updateTask(task) > 0) {
+                    Task updated = new Task(
+                            task.getId(),
+                            newTitle,
+                            description.getText().toString().trim(),
+                            task.getDueDate(),
+                            newPriority,
+                            task.getStatus(),
+                            task.getSubjectId(),
+                            userId,
+                            task.getSubjectName()
+                    );
+
+                    if (db.updateTask(updated) > 0) {
                         Toast.makeText(this, R.string.task_updated,
+                                Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
+                        finish();
+                    } else {
+                        Toast.makeText(this, R.string.task_add_error,
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
+        dialog.show();
+    }
+
+    private void changeStatus() {
+        String[] statuses = getResources().getStringArray(R.array.task_status_options);
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.task_change_status)
+                .setItems(statuses, (dialog, which) -> {
+                    String status = which == 0 ? Task.STATUS_TODO
+                            : which == 1 ? Task.STATUS_IN_PROGRESS
+                            : Task.STATUS_DONE;
+
+                    if (db.updateTaskStatus(task.getId(), userId, status) > 0) {
+                        Toast.makeText(this, R.string.task_status_updated,
                                 Toast.LENGTH_SHORT).show();
                         finish();
                     }
@@ -137,57 +170,36 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 .show();
     }
 
-    private void showDatePicker(EditText dateField) {
-        Calendar calendar = Calendar.getInstance();
-
-        DatePickerDialog picker = new DatePickerDialog(
-                this,
-                (view, year, month, day) -> {
-                    Calendar selected = Calendar.getInstance();
-                    selected.set(year, month, day);
-
-                    dateField.setText(new SimpleDateFormat(
-                            "yyyy-MM-dd", Locale.ROOT
-                    ).format(selected.getTime()));
-                },
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH)
-        );
-
-        picker.show();
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        menu.add(0, 1, 0, R.string.task_delete);
+        return true;
     }
 
-    private void showStatusDialog() {
-        String[] statuses = {
-                getString(R.string.status_todo),
-                getString(R.string.status_progress),
-                getString(R.string.status_done)
-        };
-
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.task_change_status)
-                .setItems(statuses, (dialog, which) -> {
-                    String status;
-
-                    if (which == 0) status = Task.STATUS_TODO;
-                    else if (which == 1) status = Task.STATUS_IN_PROGRESS;
-                    else status = Task.STATUS_DONE;
-
-                    if (db.updateTaskStatus(task.getId(), userId, status) > 0) {
-                        Toast.makeText(this, R.string.task_status_updated,
-                                Toast.LENGTH_SHORT).show();
-                        finish();
-                    }
-                })
-                .show();
+    @Override
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+        if (item.getItemId() == 1) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.task_delete)
+                    .setMessage(R.string.task_delete_confirm)
+                    .setPositiveButton(R.string.task_delete, (d, w) -> {
+                        if (db.deleteTask(task.getId(), userId) > 0) {
+                            Toast.makeText(this, R.string.task_deleted,
+                                    Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+                    })
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
-
     private void confirmDelete() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.task_delete)
                 .setMessage(R.string.task_delete_confirm)
-                .setPositiveButton(R.string.task_delete, (dialog, which) -> {
+                .setPositiveButton(R.string.task_delete, (d, w) -> {
                     if (db.deleteTask(task.getId(), userId) > 0) {
                         Toast.makeText(this, R.string.task_deleted,
                                 Toast.LENGTH_SHORT).show();

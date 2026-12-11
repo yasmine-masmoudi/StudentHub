@@ -1,82 +1,133 @@
-<?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:fillViewport="true">
+    android:background="@color/background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="22dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/add_task_title"
+            android:text="@string/ui_create_task"
             android:textColor="@color/navy"
-            android:textSize="26sp"
+            android:textSize="25sp"
             android:textStyle="bold"
+            android:paddingVertical="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_plan_activity"
+            android:textColor="@color/text_gray"
             android:layout_marginBottom="20dp"/>
 
-        <EditText
-            android:id="@+id/etTaskTitle"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/task_title_hint"
-            android:inputType="textCapSentences"
-            android:maxLength="100"/>
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp">
 
-        <EditText
-            android:id="@+id/etTaskDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/task_description_hint"
-            android:inputType="textMultiLine"
-            android:minLines="3"
-            android:gravity="top"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_task_title"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/task_subject_hint"
-            android:textColor="@color/navy"
-            android:layout_marginTop="16dp"/>
+            <EditText
+                android:id="@+id/etTaskTitle"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:hint="@string/ui_task_title_hint"/>
 
-        <Spinner
-            android:id="@+id/spTaskSubject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_description"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
 
-        <Button
-            android:id="@+id/btnTaskDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/task_due_date_hint"
-            android:backgroundTint="@color/navy"
-            android:layout_marginTop="16dp"/>
+            <EditText
+                android:id="@+id/etTaskDescription"
+                android:layout_width="match_parent"
+                android:layout_height="95dp"
+                android:gravity="top"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:hint="@string/ui_task_description_hint"
+                android:inputType="textMultiLine"/>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/task_priority_label"
-            android:textColor="@color/navy"
-            android:layout_marginTop="16dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_subject"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
 
-        <Spinner
-            android:id="@+id/spTaskPriority"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <Spinner
+                android:id="@+id/spTaskSubject"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_input"
+                android:paddingHorizontal="12dp"/>
 
-        <Button
-            android:id="@+id/btnAddTask"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/task_add_button"
-            android:textColor="@android:color/white"
-            android:backgroundTint="@color/teal"
-            android:layout_marginTop="24dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_due_date"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
 
+            <Button
+                android:id="@+id/btnTaskDate"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="@string/ui_choose_date"
+                android:textColor="@color/navy"
+                android:backgroundTint="#E7F1F5"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_priority"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/spTaskPriority"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_input"
+                android:paddingHorizontal="12dp"/>
+
+            <Button
+                android:id="@+id/btnAddTask"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="@string/ui_save_task"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:background="@drawable/bg_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="24dp"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

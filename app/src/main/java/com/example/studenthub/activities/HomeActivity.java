@@ -3,6 +3,7 @@ package com.example.studenthub.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,8 +24,7 @@ public class HomeActivity extends AppCompatActivity {
 
         Button btnSubjects = findViewById(R.id.btnSubjects);
         Button btnTasks = findViewById(R.id.btnTasks);
-        Button btnProfile = findViewById(R.id.btnProfile);
-        Button btnLogout = findViewById(R.id.btnLogout);
+        ImageButton btnProfile = findViewById(R.id.btnProfile);        Button btnLogout = findViewById(R.id.btnLogout);
 
         btnSubjects.setOnClickListener(v ->
                 startActivity(new Intent(this, SubjectsActivity.class)));
