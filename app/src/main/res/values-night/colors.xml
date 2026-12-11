@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="navy">#F2B84B</color>
+    <color name="teal">#42C4C5</color>
+    <color name="gold">#F2B84B</color>
+    <color name="background">#101C2A</color>
+    <color name="text_dark">#F1F5F9</color>
+    <color name="text_gray">#B0BEC9</color>
+    <color name="white">#FFFFFF</color>
+    <color name="border">#34485B</color>
+    <color name="surface">#1D2D3D</color>
+
+
+</resources>

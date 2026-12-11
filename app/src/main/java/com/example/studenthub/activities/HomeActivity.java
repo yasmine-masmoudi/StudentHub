@@ -31,9 +31,10 @@ public class HomeActivity extends AppCompatActivity {
         btnTasks.setOnClickListener(v ->
                 startActivity(new Intent(this, TasksActivity.class)));
 
-        btnProfile.setOnClickListener(v ->
-                Toast.makeText(this, R.string.home_feature_unavailable,
-                        Toast.LENGTH_SHORT).show());
+        btnProfile.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ProfileActivity.class);
+            startActivity(intent);
+        });
 
         btnLogout.setOnClickListener(v -> {
             session.logout();

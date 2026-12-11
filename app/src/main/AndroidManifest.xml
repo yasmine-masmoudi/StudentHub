@@ -9,7 +9,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.StudentHub">
+        android:theme="@style/Theme.StudentHub"
+        android:name=".StudentHubApp">
         <activity
             android:name=".activities.LoginActivity"
             android:exported="true"
@@ -46,6 +47,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.TaskDetailsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -39,6 +39,7 @@ public class AddTaskActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_task);
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         db = new DatabaseHelper(this);
         session = new SessionManager(this);

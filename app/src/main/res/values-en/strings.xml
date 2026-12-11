@@ -196,4 +196,30 @@
     <string name="ui_subject_icon">Subjects icon</string>
     <string name="ui_task_icon">Tasks icon</string>
     <string name="ui_password_icon">Password icon</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_subjects">Subjects</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="profile_title">My profile</string>
+    <string name="profile_name">Full name</string>
+    <string name="profile_email">Email address</string>
+    <string name="profile_language">Application language</string>
+    <string name="profile_theme">Appearance</string>
+    <string name="profile_french">French</string>
+    <string name="profile_english">English</string>
+    <string name="profile_light">Light</string>
+    <string name="profile_dark">Dark</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_saved">Preferences saved</string>
+    <string name="profile_unknown">Unknown user</string>
+    <string name="profile_back">Back</string>
+
+    <string name="profile_save">Save changes</string>
+    <string name="profile_save_failed">No changes were saved.</string>
+    <string name="back_description">Back to previous page</string>
+
+    <string name="profile_edit">Edit my profile</string>
+    <string name="profile_cancel">Cancel</string>
 </resources>

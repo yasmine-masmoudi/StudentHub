@@ -22,6 +22,7 @@ public class AddSubjectActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_subject);
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         db = new DatabaseHelper(this);
         session = new SessionManager(this);

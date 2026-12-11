@@ -307,6 +307,44 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 }
         );
     }
+    public String[] getUserInfo(int userId) {
+        SQLiteDatabase db = getReadableDatabase();
 
+        Cursor cursor = db.rawQuery(
+                "SELECT full_name, email FROM users WHERE id=?",
+                new String[]{String.valueOf(userId)}
+        );
+
+        String[] userInfo = null;
+
+        try {
+            if (cursor.moveToFirst()) {
+                userInfo = new String[]{
+                        cursor.getString(0),
+                        cursor.getString(1)
+                };
+            }
+        } finally {
+            cursor.close();
+        }
+
+        return userInfo;
+    }
+
+
+    public int updateUser(int userId, String name, String email) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("full_name", name);
+        values.put("email", email);
+
+        return db.update(
+                "users",
+                values,
+                "id=?",
+                new String[]{String.valueOf(userId)}
+        );
+    }
 
 }

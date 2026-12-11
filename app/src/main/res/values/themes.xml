@@ -1,23 +1,16 @@
 <resources>
-
     <style name="Base.Theme.StudentHub"
-        parent="Theme.Material3.Light.NoActionBar">
+        parent="Theme.Material3.DayNight.NoActionBar">
 
         <item name="colorPrimary">#123B5D</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-
         <item name="colorSecondary">#087E8B</item>
         <item name="colorOnSecondary">#FFFFFF</item>
-
-        <item name="colorSurface">#F3F6FA</item>
+        <item name="colorSurface">#FFFFFF</item>
         <item name="colorOnSurface">#203247</item>
-
         <item name="android:statusBarColor">#123B5D</item>
         <item name="android:navigationBarColor">#F3F6FA</item>
-
     </style>
 
-    <style name="Theme.StudentHub"
-        parent="Base.Theme.StudentHub" />
-
+    <style name="Theme.StudentHub" parent="Base.Theme.StudentHub" />
 </resources>
