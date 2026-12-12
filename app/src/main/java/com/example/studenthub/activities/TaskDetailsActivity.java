@@ -54,7 +54,6 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnEditTask).setOnClickListener(v -> editTask());
-        findViewById(R.id.btnChangeStatus).setOnClickListener(v -> changeStatus());
         findViewById(R.id.btnDeleteTask).setOnClickListener(v -> confirmDelete());
 
         showDetails();
@@ -105,10 +104,39 @@ public class TaskDetailsActivity extends AppCompatActivity {
         if (Task.PRIORITY_MEDIUM.equals(task.getPriority())) priority.setSelection(1);
         else if (Task.PRIORITY_HIGH.equals(task.getPriority())) priority.setSelection(2);
         else priority.setSelection(0);
+        // Choix visuel du statut
+        android.widget.TextView statusLabel = new android.widget.TextView(this);
+        statusLabel.setText(R.string.task_status);
+        statusLabel.setTextSize(16);
+        statusLabel.setPadding(0, 16, 0, 8);
+
+        android.widget.RadioGroup rgStatus = new android.widget.RadioGroup(this);
+        rgStatus.setOrientation(android.widget.RadioGroup.VERTICAL);
+
+        String[] statusLabels = getResources().getStringArray(R.array.task_status_options);
+        String[] statusValues = {
+                Task.STATUS_TODO,
+                Task.STATUS_IN_PROGRESS,
+                Task.STATUS_DONE
+        };
+
+        for (int i = 0; i < statusValues.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(this);
+            rb.setText(statusLabels[i]);
+            rb.setTag(statusValues[i]);
+            rb.setId(android.view.View.generateViewId());
+            rgStatus.addView(rb);
+
+            if (statusValues[i].equals(task.getStatus())) {
+                rb.setChecked(true);
+            }
+        }
 
         layout.addView(title);
         layout.addView(description);
         layout.addView(priority);
+        layout.addView(statusLabel);
+        layout.addView(rgStatus);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.task_edit)
@@ -135,8 +163,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
                             task.getId(), newTitle,
                             description.getText().toString().trim(),
                             task.getDueDate(), newPriority,
-                            task.getStatus(), task.getSubjectId(),
-                            userId, task.getSubjectName());
+                            ((android.widget.RadioButton) rgStatus.findViewById(
+                                    rgStatus.getCheckedRadioButtonId())).getTag().toString(),
+                            task.getSubjectId(),                            userId, task.getSubjectName());
 
                     if (db.updateTask(updated) > 0) {
                         Toast.makeText(this, R.string.task_updated,
@@ -153,26 +182,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    private void changeStatus() {
-        String[] statuses = getResources().getStringArray(R.array.task_status_options);
 
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.task_change_status)
-                .setItems(statuses, (dialog, which) -> {
-                    String status = which == 0 ? Task.STATUS_TODO
-                            : which == 1 ? Task.STATUS_IN_PROGRESS
-                            : Task.STATUS_DONE;
-
-                    if (db.updateTaskStatus(task.getId(), userId, status) > 0) {
-                        task.setStatus(status);
-                        showDetails();
-                        Toast.makeText(this, R.string.task_status_updated,
-                                Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .show();
-    }
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)
