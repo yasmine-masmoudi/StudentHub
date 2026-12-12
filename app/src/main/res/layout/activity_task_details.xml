@@ -1,10 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.TaskDetailsActivity">
+    android:background="@color/background">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:text="‹"
+            android:textSize="38sp"
+            android:textColor="@color/navy"
+            android:gravity="center"
+            android:contentDescription="@string/back_description"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tvDetailTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/navy"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp" />
+
+        <View
+            android:layout_width="55dp"
+            android:layout_height="4dp"
+            android:background="#F2B84B"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="22dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_card">
+
+            <TextView
+                android:text="@string/task_description_hint"
+                android:textColor="@color/teal"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tvDetailDescription"
+                android:textColor="@color/text_dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="18dp" />
+
+            <TextView
+                android:id="@+id/tvDetailSubject"
+                android:textColor="@color/text_dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tvDetailDate"
+                android:textColor="@color/text_dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tvDetailPriority"
+                android:textColor="@color/text_dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tvDetailStatus"
+                android:textColor="@color/teal"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnEditTask"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/task_edit"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="@null"
+            android:layout_marginTop="22dp" />
+
+        <Button
+            android:id="@+id/btnChangeStatus"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/task_change_status"
+            android:layout_marginTop="10dp" />
+
+        <Button
+            android:id="@+id/btnDeleteTask"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/task_delete"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#C62828"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+</ScrollView>

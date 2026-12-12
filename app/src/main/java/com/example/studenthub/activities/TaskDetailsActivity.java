@@ -1,3 +1,4 @@
+
 package com.example.studenthub.activities;
 
 import android.app.AlertDialog;
@@ -6,7 +7,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 
@@ -32,6 +32,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_task_details);
 
         db = new DatabaseHelper(this);
         userId = new SessionManager(this).getUserId();
@@ -51,31 +52,37 @@ public class TaskDetailsActivity extends AppCompatActivity {
             return;
         }
 
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnEditTask).setOnClickListener(v -> editTask());
+        findViewById(R.id.btnChangeStatus).setOnClickListener(v -> changeStatus());
+        findViewById(R.id.btnDeleteTask).setOnClickListener(v -> confirmDelete());
+
         showDetails();
     }
 
     private void showDetails() {
-        String message = task.getDescription()
-                + "\n\n" + getString(R.string.task_due_date) + ": " + task.getDueDate()
-                + "\n" + getString(R.string.task_priority) + ": " + task.getPriority()
-                + "\n" + getString(R.string.task_status) + ": " + task.getStatus()
-                + "\n" + task.getSubjectName();
+        ((android.widget.TextView) findViewById(R.id.tvDetailTitle))
+                .setText(task.getTitle());
 
-        new AlertDialog.Builder(this)
-                .setTitle(task.getTitle())
-                .setMessage(message)
-                .setPositiveButton(R.string.task_edit, (d, w) -> editTask())
-                .setNeutralButton(R.string.task_change_status, (d, w) -> changeStatus())
-                .setNegativeButton(R.string.close, (d, w) -> finish())
-                .setItems(new String[]{getString(R.string.task_delete)},
-                        (d, w) -> confirmDelete())
-                .show();
-        // Le bouton Supprimer est proposé dans le menu d'actions séparé.
+        ((android.widget.TextView) findViewById(R.id.tvDetailDescription))
+                .setText(task.getDescription() == null ? "" : task.getDescription());
+
+        ((android.widget.TextView) findViewById(R.id.tvDetailSubject))
+                .setText(task.getSubjectName());
+
+        ((android.widget.TextView) findViewById(R.id.tvDetailDate))
+                .setText(getString(R.string.task_due_date) + ": " + task.getDueDate());
+
+        ((android.widget.TextView) findViewById(R.id.tvDetailPriority))
+                .setText(getString(R.string.task_priority) + ": " + task.getPriority());
+
+        ((android.widget.TextView) findViewById(R.id.tvDetailStatus))
+                .setText(getString(R.string.task_status) + ": " + task.getStatus());
     }
 
     private void editTask() {
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
+        android.widget.LinearLayout layout = new android.widget.LinearLayout(this);
+        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
         int padding = (int) (16 * getResources().getDisplayMetrics().density);
         layout.setPadding(padding, 0, padding, 0);
 
@@ -110,8 +117,8 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.cancel, null)
                 .create();
 
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(v -> {
+        dialog.setOnShowListener(d ->
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                     String newTitle = title.getText().toString().trim();
 
                     if (newTitle.isEmpty()) {
@@ -125,22 +132,18 @@ public class TaskDetailsActivity extends AppCompatActivity {
                             ? Task.PRIORITY_HIGH : Task.PRIORITY_MEDIUM;
 
                     Task updated = new Task(
-                            task.getId(),
-                            newTitle,
+                            task.getId(), newTitle,
                             description.getText().toString().trim(),
-                            task.getDueDate(),
-                            newPriority,
-                            task.getStatus(),
-                            task.getSubjectId(),
-                            userId,
-                            task.getSubjectName()
-                    );
+                            task.getDueDate(), newPriority,
+                            task.getStatus(), task.getSubjectId(),
+                            userId, task.getSubjectName());
 
                     if (db.updateTask(updated) > 0) {
                         Toast.makeText(this, R.string.task_updated,
                                 Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
-                        finish();
+                        task = updated;
+                        showDetails();
                     } else {
                         Toast.makeText(this, R.string.task_add_error,
                                 Toast.LENGTH_SHORT).show();
@@ -161,44 +164,21 @@ public class TaskDetailsActivity extends AppCompatActivity {
                             : Task.STATUS_DONE;
 
                     if (db.updateTaskStatus(task.getId(), userId, status) > 0) {
+                        task.setStatus(status);
+                        showDetails();
                         Toast.makeText(this, R.string.task_status_updated,
                                 Toast.LENGTH_SHORT).show();
-                        finish();
                     }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(android.view.Menu menu) {
-        menu.add(0, 1, 0, R.string.task_delete);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(android.view.MenuItem item) {
-        if (item.getItemId() == 1) {
-            new AlertDialog.Builder(this)
-                    .setTitle(R.string.task_delete)
-                    .setMessage(R.string.task_delete_confirm)
-                    .setPositiveButton(R.string.task_delete, (d, w) -> {
-                        if (db.deleteTask(task.getId(), userId) > 0) {
-                            Toast.makeText(this, R.string.task_deleted,
-                                    Toast.LENGTH_SHORT).show();
-                            finish();
-                        }
-                    })
-                    .setNegativeButton(R.string.cancel, null)
-                    .show();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
     private void confirmDelete() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.task_delete)
-                .setMessage(R.string.task_delete_confirm)
+                .setMessage(getString(R.string.task_delete_confirm)
+                        + "\n\n" + task.getTitle())
                 .setPositiveButton(R.string.task_delete, (d, w) -> {
                     if (db.deleteTask(task.getId(), userId) > 0) {
                         Toast.makeText(this, R.string.task_deleted,
