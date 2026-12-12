@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.studenthub.R;
 import com.example.studenthub.database.DatabaseHelper;
 import com.example.studenthub.models.Task;
+import com.example.studenthub.utils.BottomNavHelper;
 import com.example.studenthub.utils.SessionManager;
 
 import java.text.SimpleDateFormat;
@@ -51,6 +52,8 @@ public class TasksActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tasks);
+
+        BottomNavHelper.setup(this, R.id.navTasks);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 

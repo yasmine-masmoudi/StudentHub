@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.studenthub.R;
+import com.example.studenthub.utils.BottomNavHelper;
 import com.example.studenthub.utils.SessionManager;
 
 public class HomeActivity extends AppCompatActivity {
@@ -19,6 +20,8 @@ public class HomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
+
+        BottomNavHelper.setup(this, R.id.navHome);
 
         session = new SessionManager(this);
 

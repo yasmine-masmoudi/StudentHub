@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.studenthub.R;
 import com.example.studenthub.database.DatabaseHelper;
 import com.example.studenthub.utils.AppPreferences;
+import com.example.studenthub.utils.BottomNavHelper;
 import com.example.studenthub.utils.SessionManager;
 
 import android.database.sqlite.SQLiteConstraintException;
@@ -32,6 +33,8 @@ public class ProfileActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
+
+        BottomNavHelper.setup(this, R.id.navProfile);
 
         db = new DatabaseHelper(this);
         session = new SessionManager(this);

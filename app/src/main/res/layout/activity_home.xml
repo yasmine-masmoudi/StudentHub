@@ -1,174 +1,184 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="@color/background">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="22dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="22dp">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvWelcome"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/ui_welcome_back"
-                    android:textColor="@color/text_gray"/>
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="StudentHub"
-                    android:textColor="@color/navy"
-                    android:textSize="27sp"
-                    android:textStyle="bold"/>
-                <View
+                    <TextView
+                        android:id="@+id/tvWelcome"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_welcome_back"
+                        android:textColor="@color/text_gray"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="StudentHub"
+                        android:textColor="@color/navy"
+                        android:textSize="27sp"
+                        android:textStyle="bold"/>
+
+                    <View
+                        android:layout_width="48dp"
+                        android:layout_height="3dp"
+                        android:background="@color/gold"
+                        android:layout_marginTop="5dp"/>
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnProfile"
                     android:layout_width="48dp"
-                    android:layout_height="3dp"
-                    android:background="#F2B84B"
-                    android:layout_marginTop="5dp"/>
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_user"
+                    android:background="@drawable/bg_icon"
+                    android:padding="10dp"
+                    android:contentDescription="@string/ui_profile"/>
             </LinearLayout>
 
-
-            <ImageButton
-                android:id="@+id/btnProfile"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/ic_user"
-                android:background="@drawable/bg_icon"
-                android:padding="10dp"
-                android:contentDescription="@string/ui_profile"/>
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_academic_space"
-            android:textColor="@color/text_gray"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="24dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:elevation="3dp"
-            android:padding="20dp">
-
-            <ImageView
-                android:layout_width="46dp"
-                android:layout_height="46dp"
-                android:src="@drawable/ic_book"
-                android:background="@drawable/bg_icon"
-                android:padding="8dp"
-                android:contentDescription="@string/ui_subject_icon"/>
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/ui_my_subjects"
-                android:textColor="@color/navy"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_manage_subjects"
+                android:text="@string/ui_academic_space"
                 android:textColor="@color/text_gray"
-                android:layout_marginTop="4dp"/>
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:elevation="3dp"
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:src="@drawable/ic_book"
+                    android:background="@drawable/bg_icon"
+                    android:padding="8dp"
+                    android:contentDescription="@string/ui_subject_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ui_my_subjects"
+                    android:textColor="@color/navy"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ui_manage_subjects"
+                    android:textColor="@color/text_gray"
+                    android:layout_marginTop="4dp"/>
+
+                <Button
+                    android:id="@+id/btnSubjects"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="@string/ui_view_subjects"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_button"
+                    android:backgroundTint="@null"
+                    android:layout_marginTop="16dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:elevation="3dp"
+                android:padding="20dp"
+                android:layout_marginTop="18dp">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:src="@drawable/ic_tasks"
+                    android:background="@drawable/bg_icon"
+                    android:padding="8dp"
+                    android:contentDescription="@string/ui_task_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ui_my_tasks"
+                    android:textColor="@color/navy"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ui_manage_tasks"
+                    android:textColor="@color/text_gray"
+                    android:layout_marginTop="4dp"/>
+
+                <Button
+                    android:id="@+id/btnTasks"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="@string/ui_view_tasks"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_button"
+                    android:backgroundTint="@null"
+                    android:layout_marginTop="16dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvUpcomingDeadlines"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_upcoming_deadlines"
+                android:textColor="@color/navy"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:padding="18dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_card"/>
 
             <Button
-                android:id="@+id/btnSubjects"
+                android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:text="@string/ui_view_subjects"
-                android:textColor="@color/white"
-                android:background="@drawable/bg_button"
-                android:backgroundTint="@null"
-                android:layout_marginTop="16dp"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:elevation="3dp"
-            android:padding="20dp"
-            android:layout_marginTop="18dp">
-
-            <ImageView
-                android:layout_width="46dp"
-                android:layout_height="46dp"
-                android:src="@drawable/ic_tasks"
-                android:background="@drawable/bg_icon"
-                android:padding="8dp"
-                android:contentDescription="@string/ui_task_icon"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_my_tasks"
+                android:text="@string/ui_logout"
                 android:textColor="@color/navy"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_manage_tasks"
-                android:textColor="@color/text_gray"
-                android:layout_marginTop="4dp"/>
-
-            <Button
-                android:id="@+id/btnTasks"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:text="@string/ui_view_tasks"
-                android:textColor="@color/white"
-                android:background="@drawable/bg_button"
-                android:backgroundTint="@null"
-                android:layout_marginTop="16dp"/>
+                android:backgroundTint="#E3EBF1"
+                android:layout_marginTop="20dp"/>
         </LinearLayout>
+    </ScrollView>
 
-        <TextView
-            android:id="@+id/tvUpcomingDeadlines"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_upcoming_deadlines"
-            android:textColor="@color/navy"
-            android:textStyle="bold"
-            android:textSize="18sp"
-            android:padding="18dp"
-            android:layout_marginTop="18dp"
-            android:background="@drawable/bg_card"/>
+    <include layout="@layout/bottom_navigation"/>
 
-        <Button
-            android:id="@+id/btnLogout"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="@string/ui_logout"
-            android:textColor="@color/navy"
-            android:backgroundTint="#E3EBF1"
-            android:layout_marginTop="20dp"
-            />
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

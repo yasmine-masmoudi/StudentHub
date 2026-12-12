@@ -236,4 +236,5 @@
     <string name="kpi_total">Total</string>
     <string name="kpi_completed">Terminées</string>
     <string name="kpi_overdue">En retard</string>
+
 </resources>

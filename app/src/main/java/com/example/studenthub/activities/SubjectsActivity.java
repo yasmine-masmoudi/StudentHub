@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.studenthub.R;
 import com.example.studenthub.database.DatabaseHelper;
+import com.example.studenthub.utils.BottomNavHelper;
 import com.example.studenthub.utils.SessionManager;
 
 public class SubjectsActivity extends AppCompatActivity {
@@ -23,6 +24,8 @@ public class SubjectsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_subjects);
+
+        BottomNavHelper.setup(this, R.id.navSubjects);
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         db = new DatabaseHelper(this);
