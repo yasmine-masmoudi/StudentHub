@@ -222,4 +222,18 @@
 
     <string name="profile_edit">Modifier mon profil</string>
     <string name="profile_cancel">Annuler</string>
+
+    <string name="search_tasks_hint">Rechercher une tâche…</string>
+    <string name="all_subjects">Toutes les matières</string>
+    <string name="reset_filters">Réinitialiser les filtres</string>
+
+    <string name="filters">Filtres</string>
+    <string name="filters_active">Filtres appliqués ✓</string>
+    <string name="filter_status">Statut</string>
+    <string name="filter_subject">Matière</string>
+    <string name="apply_filters">Appliquer</string>
+
+    <string name="kpi_total">Total</string>
+    <string name="kpi_completed">Terminées</string>
+    <string name="kpi_overdue">En retard</string>
 </resources>

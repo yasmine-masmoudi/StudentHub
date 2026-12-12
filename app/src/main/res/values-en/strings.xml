@@ -222,4 +222,20 @@
 
     <string name="profile_edit">Edit my profile</string>
     <string name="profile_cancel">Cancel</string>
+
+    <string name="search_tasks_hint">Search tasks…</string>
+    <string name="all_subjects">All subjects</string>
+    <string name="reset_filters">Reset filters</string>
+
+    <string name="filters">Filters</string>
+    <string name="filters_active">Filters applied ✓</string>
+    <string name="filter_status">Status</string>
+    <string name="filter_subject">Subject</string>
+    <string name="apply_filters">Apply</string>
+
+    <string name="kpi_total">Total</string>
+    <string name="kpi_completed">Completed</string>
+    <string name="kpi_overdue">Overdue</string>
+
+
 </resources>

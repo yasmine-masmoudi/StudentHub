@@ -11,5 +11,11 @@
     <color name="border">#34485B</color>
     <color name="surface">#1D2D3D</color>
 
+    <color name="kpi_total_bg">#203B53</color>
+    <color name="kpi_total_text">#8CC8F0</color>
+    <color name="kpi_completed_bg">#1D4036</color>
+    <color name="kpi_completed_text">#83D6A5</color>
+    <color name="kpi_overdue_bg">#492C32</color>
+    <color name="kpi_overdue_text">#FF9992</color>
 
 </resources>
