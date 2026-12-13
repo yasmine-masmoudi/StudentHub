@@ -32,14 +32,21 @@ public class TaskDetailsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        userId = new SessionManager(this).getUserId();
+
+        if (userId == -1) {
+            redirectToLogin();
+            return;
+        }
+
         setContentView(R.layout.activity_task_details);
 
         db = new DatabaseHelper(this);
-        userId = new SessionManager(this).getUserId();
 
         int taskId = getIntent().getIntExtra("task_id", -1);
 
-        if (userId == -1 || taskId == -1) {
+        if (taskId == -1) {
             finish();
             return;
         }
@@ -47,7 +54,8 @@ public class TaskDetailsActivity extends AppCompatActivity {
         task = db.getTaskById(taskId, userId);
 
         if (task == null) {
-            Toast.makeText(this, R.string.no_tasks, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.no_tasks,
+                    Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -80,9 +88,12 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void editTask() {
-        android.widget.LinearLayout layout = new android.widget.LinearLayout(this);
+        android.widget.LinearLayout layout =
+                new android.widget.LinearLayout(this);
         layout.setOrientation(android.widget.LinearLayout.VERTICAL);
-        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+
+        int padding = (int) (16 *
+                getResources().getDisplayMetrics().density);
         layout.setPadding(padding, 0, padding, 0);
 
         EditText title = new EditText(this);
@@ -95,25 +106,37 @@ public class TaskDetailsActivity extends AppCompatActivity {
         description.setMinLines(2);
 
         Spinner priority = new Spinner(this);
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                this, R.array.priority_options,
-                android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        ArrayAdapter<CharSequence> adapter =
+                ArrayAdapter.createFromResource(
+                        this,
+                        R.array.priority_options,
+                        android.R.layout.simple_spinner_item);
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
         priority.setAdapter(adapter);
 
-        if (Task.PRIORITY_MEDIUM.equals(task.getPriority())) priority.setSelection(1);
-        else if (Task.PRIORITY_HIGH.equals(task.getPriority())) priority.setSelection(2);
-        else priority.setSelection(0);
-        // Choix visuel du statut
-        android.widget.TextView statusLabel = new android.widget.TextView(this);
+        if (Task.PRIORITY_MEDIUM.equals(task.getPriority())) {
+            priority.setSelection(1);
+        } else if (Task.PRIORITY_HIGH.equals(task.getPriority())) {
+            priority.setSelection(2);
+        } else {
+            priority.setSelection(0);
+        }
+
+        android.widget.TextView statusLabel =
+                new android.widget.TextView(this);
         statusLabel.setText(R.string.task_status);
         statusLabel.setTextSize(16);
         statusLabel.setPadding(0, 16, 0, 8);
 
-        android.widget.RadioGroup rgStatus = new android.widget.RadioGroup(this);
+        android.widget.RadioGroup rgStatus =
+                new android.widget.RadioGroup(this);
         rgStatus.setOrientation(android.widget.RadioGroup.VERTICAL);
 
-        String[] statusLabels = getResources().getStringArray(R.array.task_status_options);
+        String[] statusLabels =
+                getResources().getStringArray(R.array.task_status_options);
+
         String[] statusValues = {
                 Task.STATUS_TODO,
                 Task.STATUS_IN_PROGRESS,
@@ -121,7 +144,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
         };
 
         for (int i = 0; i < statusValues.length; i++) {
-            android.widget.RadioButton rb = new android.widget.RadioButton(this);
+            android.widget.RadioButton rb =
+                    new android.widget.RadioButton(this);
+
             rb.setText(statusLabels[i]);
             rb.setTag(statusValues[i]);
             rb.setId(android.view.View.generateViewId());
@@ -146,43 +171,70 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 .create();
 
         dialog.setOnShowListener(d ->
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-                    String newTitle = title.getText().toString().trim();
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                        .setOnClickListener(v -> {
 
-                    if (newTitle.isEmpty()) {
-                        title.setError(getString(R.string.task_title_required));
-                        return;
-                    }
+                            String newTitle =
+                                    title.getText().toString().trim();
 
-                    String newPriority = priority.getSelectedItemPosition() == 0
-                            ? Task.PRIORITY_LOW
-                            : priority.getSelectedItemPosition() == 2
-                            ? Task.PRIORITY_HIGH : Task.PRIORITY_MEDIUM;
+                            if (newTitle.isEmpty()) {
+                                title.setError(
+                                        getString(R.string.task_title_required));
+                                return;
+                            }
 
-                    Task updated = new Task(
-                            task.getId(), newTitle,
-                            description.getText().toString().trim(),
-                            task.getDueDate(), newPriority,
-                            ((android.widget.RadioButton) rgStatus.findViewById(
-                                    rgStatus.getCheckedRadioButtonId())).getTag().toString(),
-                            task.getSubjectId(),                            userId, task.getSubjectName());
+                            int checkedId =
+                                    rgStatus.getCheckedRadioButtonId();
 
-                    if (db.updateTask(updated) > 0) {
-                        Toast.makeText(this, R.string.task_updated,
-                                Toast.LENGTH_SHORT).show();
-                        dialog.dismiss();
-                        task = updated;
-                        showDetails();
-                    } else {
-                        Toast.makeText(this, R.string.task_add_error,
-                                Toast.LENGTH_SHORT).show();
-                    }
-                }));
+                            if (checkedId == -1) {
+                                Toast.makeText(this,
+                                        R.string.task_status,
+                                        Toast.LENGTH_SHORT).show();
+                                return;
+                            }
+
+                            String newPriority =
+                                    priority.getSelectedItemPosition() == 0
+                                            ? Task.PRIORITY_LOW
+                                            : priority.getSelectedItemPosition() == 2
+                                            ? Task.PRIORITY_HIGH
+                                            : Task.PRIORITY_MEDIUM;
+
+                            String newStatus =
+                                    ((android.widget.RadioButton)
+                                            rgStatus.findViewById(checkedId))
+                                            .getTag().toString();
+
+                            Task updated = new Task(
+                                    task.getId(),
+                                    newTitle,
+                                    description.getText().toString().trim(),
+                                    task.getDueDate(),
+                                    newPriority,
+                                    newStatus,
+                                    task.getSubjectId(),
+                                    userId,
+                                    task.getSubjectName()
+                            );
+
+                            if (db.updateTask(updated) > 0) {
+                                task = updated;
+                                showDetails();
+
+                                Toast.makeText(this,
+                                        R.string.task_updated,
+                                        Toast.LENGTH_SHORT).show();
+
+                                dialog.dismiss();
+                            } else {
+                                Toast.makeText(this,
+                                        R.string.task_add_error,
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        }));
 
         dialog.show();
     }
-
-
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)
@@ -190,13 +242,29 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 .setMessage(getString(R.string.task_delete_confirm)
                         + "\n\n" + task.getTitle())
                 .setPositiveButton(R.string.task_delete, (d, w) -> {
+
                     if (db.deleteTask(task.getId(), userId) > 0) {
-                        Toast.makeText(this, R.string.task_deleted,
+                        Toast.makeText(this,
+                                R.string.task_deleted,
                                 Toast.LENGTH_SHORT).show();
                         finish();
+                    } else {
+                        Toast.makeText(this,
+                                R.string.task_add_error,
+                                Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    private void redirectToLogin() {
+        new SessionManager(this).logout();
+
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
