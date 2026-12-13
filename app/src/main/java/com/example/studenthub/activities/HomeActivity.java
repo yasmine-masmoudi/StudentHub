@@ -1,10 +1,11 @@
+
 package com.example.studenthub.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageButton;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -19,34 +20,51 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_home);
-
-        BottomNavHelper.setup(this, R.id.navHome);
 
         session = new SessionManager(this);
 
+        if (session.getUserId() == -1) {
+            redirectToLogin();
+            return;
+        }
+
+        setContentView(R.layout.activity_home);
+        BottomNavHelper.setup(this, R.id.navHome);
+
         Button btnSubjects = findViewById(R.id.btnSubjects);
         Button btnTasks = findViewById(R.id.btnTasks);
-        ImageButton btnProfile = findViewById(R.id.btnProfile);        Button btnLogout = findViewById(R.id.btnLogout);
+        ImageButton btnProfile = findViewById(R.id.btnProfile);
+        Button btnLogout = findViewById(R.id.btnLogout);
 
         btnSubjects.setOnClickListener(v ->
                 startActivity(new Intent(this, SubjectsActivity.class)));
+
         btnTasks.setOnClickListener(v ->
                 startActivity(new Intent(this, TasksActivity.class)));
 
-        btnProfile.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ProfileActivity.class);
-            startActivity(intent);
-        });
+        btnProfile.setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
 
-        btnLogout.setOnClickListener(v -> {
-            session.logout();
+        btnLogout.setOnClickListener(v -> confirmLogout());
+    }
 
-            Intent intent = new Intent(this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
-                    | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        });
+    private void confirmLogout() {
+        new AlertDialog.Builder(this)
+                .setTitle("Confirmer la déconnexion")
+                .setMessage("Voulez-vous vraiment vous déconnecter ?")
+                .setPositiveButton("Déconnexion", (dialog, which) ->
+                        redirectToLogin())
+                .setNegativeButton("Annuler", null)
+                .show();
+    }
+
+    private void redirectToLogin() {
+        session.logout();
+
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

@@ -13,7 +13,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -36,7 +35,7 @@ public class TasksActivity extends AppCompatActivity {
     private DatabaseHelper db;
     private SessionManager session;
     private RecyclerView rvTasks;
-    private TextView tvNoTasks, tvTaskSummary;
+    private TextView tvNoTasks;
     private EditText etSearchTask;
     private Button btnFilters;
 
@@ -51,14 +50,20 @@ public class TasksActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_tasks);
 
+        session = new SessionManager(this);
+
+        if (session.getUserId() == -1) {
+            redirectToLogin();
+            return;
+        }
+
+        setContentView(R.layout.activity_tasks);
         BottomNavHelper.setup(this, R.id.navTasks);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         db = new DatabaseHelper(this);
-        session = new SessionManager(this);
 
         rvTasks = findViewById(R.id.rvTasks);
         tvNoTasks = findViewById(R.id.tvNoTasks);
@@ -72,10 +77,12 @@ public class TasksActivity extends AppCompatActivity {
 
         etSearchTask.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
                 applyFilters();
             }
 
@@ -94,16 +101,12 @@ public class TasksActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        int userId = session.getUserId();
-
-        if (userId == -1) {
-            Toast.makeText(this, R.string.error_session,
-                    Toast.LENGTH_SHORT).show();
-            finish();
+        if (session.getUserId() == -1) {
+            redirectToLogin();
             return;
         }
 
-        allTasks = db.getTasks(userId);
+        allTasks = db.getTasks(session.getUserId());
 
         int completed = 0;
         int overdue = 0;
@@ -130,9 +133,11 @@ public class TasksActivity extends AppCompatActivity {
         tvTotalTasks.setText(String.valueOf(allTasks.size()));
         tvCompletedTasks.setText(String.valueOf(completed));
         tvOverdueTasks.setText(String.valueOf(overdue));
+
         subjectNames = new ArrayList<>(subjects);
 
-        if (selectedSubject != null && !subjectNames.contains(selectedSubject)) {
+        if (selectedSubject != null
+                && !subjectNames.contains(selectedSubject)) {
             selectedSubject = null;
         }
 
@@ -144,7 +149,8 @@ public class TasksActivity extends AppCompatActivity {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
 
-        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        int padding = (int) (20 *
+                getResources().getDisplayMetrics().density);
         layout.setPadding(padding, 0, padding, 0);
 
         TextView statusLabel = new TextView(this);
@@ -153,13 +159,16 @@ public class TasksActivity extends AppCompatActivity {
         statusLabel.setPadding(0, 12, 0, 6);
 
         Spinner spStatus = new Spinner(this);
+
         ArrayAdapter<CharSequence> statusAdapter =
                 ArrayAdapter.createFromResource(
                         this,
                         R.array.task_filter_options,
                         android.R.layout.simple_spinner_item);
+
         statusAdapter.setDropDownViewResource(
                 android.R.layout.simple_spinner_dropdown_item);
+
         spStatus.setAdapter(statusAdapter);
         spStatus.setSelection(statusFilter);
 
@@ -175,13 +184,18 @@ public class TasksActivity extends AppCompatActivity {
         subjects.addAll(subjectNames);
 
         ArrayAdapter<String> subjectAdapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, subjects);
+                this,
+                android.R.layout.simple_spinner_item,
+                subjects);
+
         subjectAdapter.setDropDownViewResource(
                 android.R.layout.simple_spinner_dropdown_item);
+
         spSubject.setAdapter(subjectAdapter);
 
         int selectedPosition = selectedSubject == null
                 ? 0 : subjects.indexOf(selectedSubject);
+
         spSubject.setSelection(Math.max(0, selectedPosition));
 
         layout.addView(statusLabel);
@@ -198,32 +212,39 @@ public class TasksActivity extends AppCompatActivity {
                 .create();
 
         dialog.setOnShowListener(d -> {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-                statusFilter = spStatus.getSelectedItemPosition();
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setOnClickListener(v -> {
 
-                int position = spSubject.getSelectedItemPosition();
-                selectedSubject = position == 0
-                        ? null : subjects.get(position);
+                        statusFilter =
+                                spStatus.getSelectedItemPosition();
 
-                updateFilterButton();
-                applyFilters();
-                dialog.dismiss();
-            });
+                        int position =
+                                spSubject.getSelectedItemPosition();
 
-            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
-                statusFilter = 0;
-                selectedSubject = null;
-                updateFilterButton();
-                applyFilters();
-                dialog.dismiss();
-            });
+                        selectedSubject = position == 0
+                                ? null : subjects.get(position);
+
+                        updateFilterButton();
+                        applyFilters();
+                        dialog.dismiss();
+                    });
+
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
+                    .setOnClickListener(v -> {
+                        statusFilter = 0;
+                        selectedSubject = null;
+                        updateFilterButton();
+                        applyFilters();
+                        dialog.dismiss();
+                    });
         });
 
         dialog.show();
     }
 
     private void updateFilterButton() {
-        boolean active = statusFilter != 0 || selectedSubject != null;
+        boolean active = statusFilter != 0
+                || selectedSubject != null;
 
         btnFilters.setText(active
                 ? getString(R.string.filters_active)
@@ -242,8 +263,10 @@ public class TasksActivity extends AppCompatActivity {
                 "yyyy-MM-dd", Locale.ROOT).format(new Date());
 
         for (Task task : allTasks) {
+
             boolean matchesSearch = task.getTitle() != null
-                    && task.getTitle().toLowerCase(Locale.ROOT).contains(search);
+                    && task.getTitle().toLowerCase(Locale.ROOT)
+                    .contains(search);
 
             boolean matchesSubject = selectedSubject == null
                     || selectedSubject.equals(task.getSubjectName());
@@ -252,19 +275,27 @@ public class TasksActivity extends AppCompatActivity {
 
             switch (statusFilter) {
                 case 1:
-                    matchesStatus = Task.STATUS_TODO.equals(task.getStatus());
+                    matchesStatus =
+                            Task.STATUS_TODO.equals(task.getStatus());
                     break;
+
                 case 2:
-                    matchesStatus = Task.STATUS_IN_PROGRESS.equals(task.getStatus());
+                    matchesStatus =
+                            Task.STATUS_IN_PROGRESS.equals(task.getStatus());
                     break;
+
                 case 3:
-                    matchesStatus = Task.STATUS_DONE.equals(task.getStatus());
+                    matchesStatus =
+                            Task.STATUS_DONE.equals(task.getStatus());
                     break;
+
                 case 4:
-                    matchesStatus = !Task.STATUS_DONE.equals(task.getStatus())
-                            && task.getDueDate() != null
-                            && task.getDueDate().compareTo(today) < 0;
+                    matchesStatus =
+                            !Task.STATUS_DONE.equals(task.getStatus())
+                                    && task.getDueDate() != null
+                                    && task.getDueDate().compareTo(today) < 0;
                     break;
+
                 default:
                     matchesStatus = true;
             }
@@ -274,9 +305,22 @@ public class TasksActivity extends AppCompatActivity {
             }
         }
 
-        tvNoTasks.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
-        rvTasks.setVisibility(filtered.isEmpty() ? View.GONE : View.VISIBLE);
+        tvNoTasks.setVisibility(
+                filtered.isEmpty() ? View.VISIBLE : View.GONE);
+
+        rvTasks.setVisibility(
+                filtered.isEmpty() ? View.GONE : View.VISIBLE);
 
         rvTasks.setAdapter(new TaskAdapter(this, filtered));
+    }
+
+    private void redirectToLogin() {
+        session.logout();
+
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
