@@ -24,7 +24,10 @@ public class ProfileActivity extends AppCompatActivity {
 
     private DatabaseHelper db;
     private SessionManager session;
+
     private EditText etName, etEmail;
+    private EditText etCurrentPassword, etNewPassword, etConfirmPassword;
+
     private TextView tvName, tvEmail;
     private View details, editForm;
 
@@ -46,8 +49,14 @@ public class ProfileActivity extends AppCompatActivity {
 
         tvName = findViewById(R.id.tvProfileName);
         tvEmail = findViewById(R.id.tvProfileEmail);
+
         etName = findViewById(R.id.etProfileName);
         etEmail = findViewById(R.id.etProfileEmail);
+
+        etCurrentPassword = findViewById(R.id.etCurrentPassword);
+        etNewPassword = findViewById(R.id.etNewPassword);
+        etConfirmPassword = findViewById(R.id.etConfirmPassword);
+
         details = findViewById(R.id.profileDetails);
         editForm = findViewById(R.id.profileEditForm);
 
@@ -58,11 +67,15 @@ public class ProfileActivity extends AppCompatActivity {
         findViewById(R.id.btnEditProfile).setOnClickListener(v -> {
             etName.setText(tvName.getText());
             etEmail.setText(tvEmail.getText());
+
+            clearPasswordFields();
+
             details.setVisibility(View.GONE);
             editForm.setVisibility(View.VISIBLE);
         });
 
         findViewById(R.id.btnCancelEdit).setOnClickListener(v -> {
+            clearPasswordFields();
             editForm.setVisibility(View.GONE);
             details.setVisibility(View.VISIBLE);
         });
@@ -114,6 +127,10 @@ public class ProfileActivity extends AppCompatActivity {
         String name = etName.getText().toString().trim();
         String email = etEmail.getText().toString().trim().toLowerCase();
 
+        String currentPassword = etCurrentPassword.getText().toString();
+        String newPassword = etNewPassword.getText().toString();
+        String confirmPassword = etConfirmPassword.getText().toString();
+
         if (name.isEmpty()) {
             etName.setError(getString(R.string.error_name_required));
             return;
@@ -124,27 +141,81 @@ public class ProfileActivity extends AppCompatActivity {
             return;
         }
 
+        // Vérifier si l'utilisateur souhaite modifier son mot de passe
+        boolean passwordChangeRequested =
+                !currentPassword.isEmpty()
+                        || !newPassword.isEmpty()
+                        || !confirmPassword.isEmpty();
+
+        if (passwordChangeRequested) {
+
+            if (currentPassword.isEmpty()
+                    || newPassword.isEmpty()
+                    || confirmPassword.isEmpty()) {
+                Toast.makeText(this,
+                        "Remplissez les trois champs du mot de passe",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!db.verifyPassword(session.getUserId(), currentPassword)) {
+                etCurrentPassword.setError("Mot de passe actuel incorrect");
+                return;
+            }
+
+            if (newPassword.length() < 8) {
+                etNewPassword.setError("8 caractères minimum");
+                return;
+            }
+
+            if (!newPassword.equals(confirmPassword)) {
+                etConfirmPassword.setError("Les mots de passe ne correspondent pas");
+                return;
+            }
+        }
+
         try {
             int result = db.updateUser(session.getUserId(), name, email);
 
-            if (result > 0) {
-                loadProfile();
-
-                if (isFinishing()) return;
-
-                editForm.setVisibility(View.GONE);
-                details.setVisibility(View.VISIBLE);
-
-                Toast.makeText(this, R.string.profile_saved,
-                        Toast.LENGTH_SHORT).show();
-            } else {
+            if (result <= 0) {
                 Toast.makeText(this, R.string.profile_save_failed,
                         Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            // Modifier le mot de passe seulement si demandé
+            if (passwordChangeRequested) {
+                int passwordResult =
+                        db.updatePassword(session.getUserId(), newPassword);
+
+                if (passwordResult <= 0) {
+                    Toast.makeText(this,
+                            "Profil modifié, mais échec du changement de mot de passe",
+                            Toast.LENGTH_LONG).show();
+                    loadProfile();
+                    return;
+                }
+            }
+
+            loadProfile();
+            clearPasswordFields();
+
+            editForm.setVisibility(View.GONE);
+            details.setVisibility(View.VISIBLE);
+
+            Toast.makeText(this,
+                    "Profil modifié avec succès",
+                    Toast.LENGTH_SHORT).show();
 
         } catch (SQLiteConstraintException e) {
             etEmail.setError(getString(R.string.error_email_exists));
         }
+    }
+
+    private void clearPasswordFields() {
+        etCurrentPassword.setText("");
+        etNewPassword.setText("");
+        etConfirmPassword.setText("");
     }
 
     private void confirmLogout() {
@@ -163,6 +234,7 @@ public class ProfileActivity extends AppCompatActivity {
         Intent intent = new Intent(this, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
         startActivity(intent);
         finish();
     }

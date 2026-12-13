@@ -347,4 +347,38 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
     }
 
+    // Vérifier le mot de passe actuel
+    public boolean verifyPassword(int userId, String password) {
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT password FROM users WHERE id=?",
+                new String[]{String.valueOf(userId)}
+        );
+
+        boolean valid = false;
+
+        if (cursor.moveToFirst()) {
+            valid = password.equals(cursor.getString(0));
+        }
+
+        cursor.close();
+        return valid;
+    }
+
+    // Modifier le mot de passe
+    public int updatePassword(int userId, String newPassword) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("password", newPassword);
+
+        return db.update(
+                "users",
+                values,
+                "id=?",
+                new String[]{String.valueOf(userId)}
+        );
+    }
+
 }

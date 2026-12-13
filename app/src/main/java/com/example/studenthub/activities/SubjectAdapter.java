@@ -51,23 +51,37 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
         holder.itemView.setOnClickListener(v -> showDetails(subject));
     }
 
-    private void showDetails(Subject subject) {
-        String message = context.getString(
-                R.string.subject_details_format,
-                subject.getCode(),
-                subject.getTeacher() == null ? "" : subject.getTeacher(),
-                subject.getDescription() == null ? "" : subject.getDescription()
-        );
 
-        new AlertDialog.Builder(context)
-                .setTitle(subject.getName())
-                .setMessage(message)
+    private void showDetails(Subject subject) {
+
+        View view = LayoutInflater.from(context)
+                .inflate(R.layout.dialog_subject_details, null);
+
+        TextView name = view.findViewById(R.id.tvDetailSubjectName);
+        TextView code = view.findViewById(R.id.tvDetailSubjectCode);
+        TextView teacher = view.findViewById(R.id.tvDetailTeacher);
+        TextView description = view.findViewById(R.id.tvDetailDescription);
+
+        name.setText(subject.getName());
+        code.setText(subject.getCode());
+        teacher.setText(subject.getTeacher() == null
+                || subject.getTeacher().trim().isEmpty()
+                ? "Non renseigné" : subject.getTeacher());
+
+        description.setText(subject.getDescription() == null
+                || subject.getDescription().trim().isEmpty()
+                ? "Aucune description" : subject.getDescription());
+
+        AlertDialog dialog = new AlertDialog.Builder(context)
+                .setView(view)
                 .setPositiveButton(R.string.edit_subject,
-                        (dialog, which) -> editSubject(subject))
+                        (d, which) -> editSubject(subject))
                 .setNegativeButton(R.string.close, null)
                 .setNeutralButton(R.string.delete_subject,
-                        (dialog, which) -> confirmDelete(subject))
-                .show();
+                        (d, which) -> confirmDelete(subject))
+                .create();
+
+        dialog.show();
     }
 
     private void editSubject(Subject subject) {

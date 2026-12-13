@@ -156,17 +156,25 @@
                     android:layout_marginTop="16dp"/>
             </LinearLayout>
 
+
             <TextView
                 android:id="@+id/tvUpcomingDeadlines"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/ui_upcoming_deadlines"
+                android:text="Prochaines échéances"
                 android:textColor="@color/navy"
                 android:textStyle="bold"
                 android:textSize="18sp"
-                android:padding="18dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_card"/>
+                android:padding="12dp"
+                android:layout_marginTop="18dp" />
+
+            <LinearLayout
+                android:id="@+id/upcomingDeadlinesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="12dp" />
+
 
             <Button
                 android:id="@+id/btnLogout"
